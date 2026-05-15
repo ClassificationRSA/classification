@@ -70,7 +70,7 @@
               type="text"
               id="search-input"
               class="form-control"
-              placeholder="Search by name, number, zone, disability..."
+              placeholder="Search by name, ID/passport, number, zone, disability..."
               style="padding-left:2.5rem;"
             >
           </div>
@@ -163,6 +163,12 @@
             </div>
           </div>
 
+          <div class="form-group">
+            <label for="field-id-number">ID / Passport Number</label>
+            <input type="text" id="field-id-number" class="form-control" placeholder="e.g. 9606050111083 (RSA ID) or A06142338 (Passport)">
+            <small class="form-text">RSA national ID (13 digits) or passport number for foreign nationals</small>
+          </div>
+
           <div class="form-row">
             <div class="form-group">
               <label for="field-birth-date">Date of Birth</label>
@@ -217,7 +223,7 @@
 
           <div class="form-group">
             <label for="field-notes">Notes</label>
-            <textarea id="field-notes" class="form-control" rows="3" placeholder="ID numbers, card notes, etc."></textarea>
+            <textarea id="field-notes" class="form-control" rows="3" placeholder="Card notes, observations, etc."></textarea>
           </div>
 
           <div class="form-group" style="display:flex; align-items:center; gap:0.5rem;">
