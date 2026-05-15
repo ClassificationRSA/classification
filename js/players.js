@@ -185,6 +185,7 @@ const Players = {
         const searchable = [
           String(p.player_number),
           p.last_name, p.first_name,
+          p.id_number,
           p.birth_country, p.legal_nationality,
           p.classification, p.zone, p.disability,
           p.notes
@@ -365,6 +366,7 @@ const Players = {
     document.getElementById('field-player-number').value = player.player_number || '';
     document.getElementById('field-last-name').value = player.last_name || '';
     document.getElementById('field-first-name').value = player.first_name || '';
+    document.getElementById('field-id-number').value = player.id_number || '';
     document.getElementById('field-birth-date').value = App.formatDateInput(player.birth_date);
     document.getElementById('field-birth-country').value = player.birth_country || '';
     document.getElementById('field-legal-nationality').value = player.legal_nationality || '';
@@ -442,6 +444,7 @@ const Players = {
         player_number: playerNumber,
         last_name: document.getElementById('field-last-name').value.trim().toUpperCase(),
         first_name: document.getElementById('field-first-name').value.trim().toUpperCase(),
+        id_number: document.getElementById('field-id-number').value.trim().toUpperCase() || null,
         birth_date: document.getElementById('field-birth-date').value || null,
         birth_country: document.getElementById('field-birth-country').value.trim() || null,
         legal_nationality: document.getElementById('field-legal-nationality').value.trim() || null,
@@ -579,7 +582,8 @@ const Players = {
           <div><strong>Disability:</strong> ${App.escapeHtml(p.disability || '—')}</div>
           <div><strong>Card Issue Date:</strong> ${App.formatDate(p.card_issue_date)}</div>
           <div><strong>Status:</strong> ${p.is_active ? 'Active' : 'Inactive'}</div>
-          <div><strong>ID / Notes:</strong> ${App.escapeHtml(p.notes || '')}</div>
+          <div><strong>ID / Passport:</strong> ${App.escapeHtml(p.id_number || '—')}</div>
+          <div style="grid-column: 1 / -1;"><strong>Notes:</strong> ${App.escapeHtml(p.notes || '—')}</div>
         </div>
       </div>
     `;
@@ -592,6 +596,7 @@ const Players = {
       'Player #': p.player_number,
       'Last Name': p.last_name,
       'First Name': p.first_name,
+      'ID / Passport': p.id_number,
       'Birth Date': App.formatDate(p.birth_date),
       'Birth Country': p.birth_country,
       'Nationality': p.legal_nationality,
