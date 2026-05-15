@@ -9,6 +9,7 @@ CREATE TABLE IF NOT EXISTS players (
     player_number INTEGER UNIQUE NOT NULL,
     last_name TEXT NOT NULL,
     first_name TEXT NOT NULL,
+    id_number TEXT,
     birth_date DATE,
     birth_country TEXT,
     legal_nationality TEXT,
@@ -29,6 +30,7 @@ CREATE INDEX IF NOT EXISTS idx_players_zone ON players(zone);
 CREATE INDEX IF NOT EXISTS idx_players_gender ON players(gender);
 CREATE INDEX IF NOT EXISTS idx_players_is_active ON players(is_active);
 CREATE INDEX IF NOT EXISTS idx_players_last_name ON players(last_name);
+CREATE INDEX IF NOT EXISTS idx_players_id_number ON players(id_number);
 
 -- 3. Enable Row Level Security
 ALTER TABLE players ENABLE ROW LEVEL SECURITY;
